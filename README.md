@@ -1,5 +1,7 @@
 # Rational Route
 
+[Accounts, ranked play, and Worker deployment](docs/leaderboard.md)
+
 [Play today's puzzle](https://vxxqv.github.io/rational-route/) · [Play a sample board](https://vxxqv.github.io/rational-route/?practice=example)
 
 [![Tests and site](https://github.com/vxxqv/rational-route/actions/workflows/verify.yml/badge.svg)](https://github.com/vxxqv/rational-route/actions/workflows/verify.yml)
