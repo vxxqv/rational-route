@@ -163,3 +163,81 @@ dialog button { padding-inline: 12px; background: var(--board); color: #f8faf3; 
   nav .rules { margin-left: 2px; }
   .intro p { font-size: 0.91rem; }
 }
+
+.leaderboard-panel {
+  margin-top: 24px;
+  padding: 17px 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: #fdfbf5;
+  border: 1px solid #d7d0bf;
+  border-radius: 12px;
+}
+.leaderboard-panel h2, .standings-heading h2 {
+  font-size: 1.12rem;
+  margin: 0 0 3px;
+}
+.leaderboard-panel p, .standings-heading p { margin: 0; }
+.account-status { min-height: 1.4em; font-size: .86rem; }
+.account-status:empty { min-height: 0; }
+.account-buttons { display: flex; flex-wrap: wrap; gap: 7px; }
+.leaderboard-panel button, .standings-dialog button {
+  font: inherit;
+  font-size: .88rem;
+  border: 1px solid #817969;
+  border-radius: 7px;
+  background: #faf7ee;
+  padding: 7px 10px;
+  color: #242018;
+}
+.leaderboard-panel .start-ranked {
+  background: #315a49;
+  border-color: #315a49;
+  color: #fff;
+}
+.leaderboard-panel button:disabled, .standings-dialog button:disabled { opacity: .52; cursor: not-allowed; }
+.leaderboard-panel[hidden], .standings-dialog [hidden] { display: none; }
+.standings-dialog {
+  box-sizing: border-box;
+  max-width: min(36rem, calc(100vw - 24px));
+  width: 100%;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+}
+.standings-heading, .standings-signed-in {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+.standings-dialog table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.standings-dialog th, .standings-dialog td {
+  text-align: left;
+  padding: 5px 8px;
+  border-bottom: 1px solid #dbd3c4;
+  overflow-wrap: anywhere;
+}
+.standings-dialog th { font-size: .8rem; }
+.account-form, .standings-signed-in {
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid #dbd3c4;
+}
+.account-form label { font-size: .86rem; font-weight: 650; }
+.account-form input {
+  display: block;
+  margin: 3px 0 9px;
+  width: min(100%, 23rem);
+  font: inherit;
+  padding: 7px 9px;
+  background: #fffdf6;
+  border: 1px solid #817969;
+  border-radius: 6px;
+}
