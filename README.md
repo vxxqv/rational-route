@@ -16,7 +16,14 @@ A daily browser puzzle about finding a path across a 4×4 grid. Each tile applie
 
 Use the mouse, touch, or arrow keys with the board focused. Backspace undoes a move. A hint highlights the next correct tile or tells you that your route needs an undo.
 
-Daily boards change at midnight in Dubai. Practice mode creates a new board on demand. Share a solved board using **Copy result**. The share text includes the move count, hint count, and a link to the same puzzle. The route stays private. Progress and daily streaks are stored in the current browser.
+Daily boards change at midnight in Dubai. Practice mode creates a new board on demand. Progress and daily streaks are stored in the current browser.
+
+## Share a puzzle
+
+- Use **Copy puzzle link** to send someone the exact daily or practice board before solving it. A dated daily link opens the same board after the next puzzle goes live.
+- After solving, use **Copy result** to share your move count, hint count, and puzzle link. Your route stays private.
+
+If the browser blocks clipboard access, the game selects the link or result so you can copy it manually.
 
 ## Run locally
 
