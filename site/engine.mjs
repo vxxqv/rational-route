@@ -166,6 +166,14 @@ export function dailyKey(now = new Date()) {
   return [parts.year, parts.month, parts.day].join("-");
 }
 
+export function recentDailyKeys(today) {
+  const day = new Date(today + "T00:00:00Z");
+  return Array.from({ length: 7 }, (_, offset) => {
+    if (offset) day.setUTCDate(day.getUTCDate() - 1);
+    return day.toISOString().slice(0, 10);
+  });
+}
+
 function validDay(day) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day ?? "")) return false;
   const date = new Date(day + "T00:00:00Z");

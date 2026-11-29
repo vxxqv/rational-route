@@ -18,6 +18,8 @@ Use the mouse, touch, or arrow keys with the board focused. Backspace undoes a m
 
 Daily boards change at midnight in Dubai. Practice mode creates a new board on demand. Progress and daily streaks are stored in the current browser.
 
+Open **Archive** above the board to see the last seven daily puzzles and your saved progress. Enter an earlier date to open its board.
+
 ## Share a puzzle
 
 - Use **Copy puzzle link** to send someone the exact daily or practice board before solving it. A dated daily link opens the same board after the next puzzle goes live.
@@ -39,6 +41,14 @@ Run the tests with Node.js 24.
 
 ```sh
 node --test
+```
+
+The browser check covers opening and sharing archived boards, mobile layout, and resuming hints.
+
+```sh
+python -m pip install playwright==1.65.2
+python -m playwright install chromium
+python tests/browser_check.py
 ```
 
 The engine stores numbers as reduced `BigInt` fractions. To create a puzzle it enumerates all non-repeating routes from Start to Finish within the move limit, computes each final value, and picks a target reached by exactly one route. The board is seeded by its date or practice code, so anyone opening the same link gets the same puzzle.

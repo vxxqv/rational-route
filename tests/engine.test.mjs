@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   START, FINISH, MOVE_LIMIT, applyOperation, canStep, challengeFromSearch, createPuzzle,
-  challengeUrl, currentStreak, dailyKey, fraction, fractionText, routeState, validPath,
+  challengeUrl, currentStreak, dailyKey, fraction, fractionText, recentDailyKeys, routeState, validPath,
   winningRoutes,
 } from "../site/engine.mjs";
 
@@ -95,4 +95,11 @@ test("a daily streak survives until the next board is missed", () => {
   assert.equal(currentStreak(["2026-11-27", "2026-11-28"], "2026-11-29"), 2);
   assert.equal(currentStreak(["2026-11-27", "2026-11-28"], "2026-11-30"), 0);
   assert.equal(currentStreak(["2026-11-30", "2026-12-01"], "2026-12-01"), 2);
+});
+
+test("recent puzzles are listed newest first across leap dates and year boundaries", () => {
+  assert.deepEqual(recentDailyKeys("2024-03-02"), [
+    "2024-03-02", "2024-03-01", "2024-02-29", "2024-02-28", "2024-02-27", "2024-02-26", "2024-02-25",
+  ]);
+  assert.equal(recentDailyKeys("2026-01-01").at(-1), "2025-12-26");
 });
