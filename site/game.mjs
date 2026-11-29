@@ -2,8 +2,10 @@ import {
   FINISH, MOVE_LIMIT, START, WIDTH, canStep, challengeFromSearch, createPuzzle,
   challengeUrl, currentStreak, dailyKey, fractionText, routeState, validPath, winningRoutes,
 } from "./engine.mjs";
+import { mountLeaderboard } from "./leaderboard.mjs";
 
 const $ = (id) => document.getElementById(id);
+const leaderboard = mountLeaderboard();
 const board = $("board");
 const status = $("status");
 const help = $("help");
@@ -152,6 +154,7 @@ function render(message) {
     mismatch: `You finished at ${shownValue}. Undo to try another route.`,
     blocked: `No moves left on this route. Undo to try another tile.`,
   }[phase];
+  leaderboard.update(challenge, path, phase);
 }
 
 function step(tile, focus = false) {

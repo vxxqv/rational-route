@@ -75,12 +75,50 @@
       </section>
     </div>
 
+    <section id="leaderboard-panel" class="leaderboard-panel" aria-labelledby="ranked-heading" hidden>
+      <div>
+        <h2 id="ranked-heading">Ranked daily</h2>
+        <p id="ranked-description"></p>
+        <p id="leaderboard-status" class="account-status" role="status"></p>
+      </div>
+      <div class="account-buttons">
+        <button id="open-standings" type="button" aria-haspopup="dialog">Leaderboard &amp; sign-in</button>
+        <button id="leaderboard-start" class="start-ranked" type="button" hidden>Start ranked run</button>
+        <button id="leaderboard-submit" type="button" hidden>Submit result</button>
+      </div>
+    </section>
     <noscript><p>Enable JavaScript to play Rational Route.</p></noscript>
     <footer class="footer">
       <span>New daily puzzle at midnight in Dubai.</span>
       <a href="https://github.com/vxxqv/rational-route">Source on GitHub <span aria-hidden="true">↗</span></a>
     </footer>
   </main>
+
+  <dialog id="standings" class="standings-dialog" aria-labelledby="standings-heading">
+    <div class="standings-heading">
+      <div><h2 id="standings-heading">Daily leaderboard</h2><p id="standings-date"></p></div>
+      <form method="dialog"><button type="submit" aria-label="Close leaderboard">Close</button></form>
+    </div>
+    <p id="standings-empty" class="account-status" aria-live="polite"></p>
+    <table>
+      <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Time</th><th scope="col">Moves</th></tr></thead>
+      <tbody id="standings-rows"></tbody>
+    </table>
+    <form id="standings-form" class="account-form">
+      <label for="standings-handle">Display name</label>
+      <input id="standings-handle" name="handle" autocomplete="username" minlength="3" maxlength="20"
+        pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,19}" spellcheck="false" required>
+      <div class="account-buttons">
+        <button type="submit" value="login">Sign in with a passkey</button>
+        <button type="submit" value="register">Create account</button>
+      </div>
+    </form>
+    <div id="standings-signed-in" class="standings-signed-in" hidden>
+      <span id="standings-player"></span>
+      <button id="standings-out" type="button">Sign out</button>
+    </div>
+    <p id="standings-status" class="account-status" role="status"></p>
+  </dialog>
 
   <dialog id="help" aria-labelledby="rules-heading">
     <form method="dialog">
