@@ -1,6 +1,6 @@
 import {
   FINISH, MOVE_LIMIT, START, WIDTH, canStep, challengeFromSearch, createPuzzle,
-  challengeUrl, currentStreak, dailyKey, fractionText, routeState, validPath, winningRoutes,
+  challengeUrl, currentStreak, dailyKey, fractionText, recentDailyKeys, routeState, validPath, winningRoutes,
 } from "./engine.mjs";
 import { mountLeaderboard } from "./leaderboard.mjs";
 
@@ -9,6 +9,8 @@ const leaderboard = mountLeaderboard();
 const board = $("board");
 const status = $("status");
 const help = $("help");
+const archive = $("archive");
+const archiveDate = $("archive-date");
 const storeKey = "rational-route:v1";
 const symbols = { "+": "+", "-": "−", "*": "×", "/": "÷" };
 const operationWords = { "+": "add", "-": "subtract", "*": "multiply by", "/": "divide by" };
@@ -80,12 +82,13 @@ function openChallenge(next, updateUrl = true) {
   if (updateUrl) history.replaceState(null, "", urlFor(challenge));
 
   const daily = challenge.mode === "daily";
+  const today = daily && challenge.key === dailyKey();
   $("challenge").textContent = daily
-    ? `Daily puzzle · ${dateLabel.format(new Date(`${challenge.key}T00:00:00Z`))}`
+    ? `${today ? "Daily puzzle" : "Archive puzzle"} · ${dateLabel.format(new Date(`${challenge.key}T00:00:00Z`))}`
     : `Practice · ${challenge.key.toUpperCase()}`;
-  $("daily").setAttribute("aria-pressed", String(daily));
+  $("daily").setAttribute("aria-pressed", String(today));
   $("practice").setAttribute("aria-pressed", String(!daily));
-  $("swap").hidden = daily && challenge.key === dailyKey();
+  $("swap").hidden = today;
   $("swap").textContent = daily ? "Play today" : "New practice board";
   $("target").textContent = fractionText(puzzle.target);
 
@@ -179,6 +182,43 @@ function practice() {
   const seed = crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
   openChallenge({ mode: "practice", key: seed });
 }
+
+function openArchiveDay(day) {
+  archive.close();
+  openChallenge({ mode: "daily", key: day });
+  board.focus();
+}
+
+$("archive-open").addEventListener("click", () => {
+  const today = dailyKey();
+  archiveDate.max = today;
+  archiveDate.value = challenge.mode === "daily" ? challenge.key : today;
+  const rows = recentDailyKeys(today).map((day) => {
+    const row = document.createElement("li");
+    const button = document.createElement("button");
+    const date = document.createElement("time");
+    const state = document.createElement("span");
+    button.type = "button";
+    date.dateTime = day;
+    date.textContent = dateLabel.format(new Date(day + "T00:00:00Z"));
+    if (day === today) date.textContent += " · Today";
+    if (challenge.mode === "daily" && day === challenge.key) button.setAttribute("aria-current", "date");
+    if (progress.solved.has(day)) state.textContent = "Solved";
+    else if (progress.routes.get("daily:" + day)?.path?.length > 1) state.textContent = "In progress";
+    button.append(date, state);
+    button.addEventListener("click", () => openArchiveDay(day));
+    row.append(button);
+    return row;
+  });
+  $("archive-list").replaceChildren(...rows);
+  archive.showModal();
+});
+
+$("archive-jump").addEventListener("submit", (event) => {
+  event.preventDefault();
+  archiveDate.max = dailyKey();
+  if (archiveDate.reportValidity()) openArchiveDay(archiveDate.value);
+});
 
 $("daily").addEventListener("click", () => openChallenge({ mode: "daily", key: dailyKey() }));
 $("practice").addEventListener("click", () => {

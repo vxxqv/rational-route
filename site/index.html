@@ -35,7 +35,10 @@
       <section class="board-shell" aria-label="Puzzle">
         <div class="board-heading">
           <span>Route board</span>
-          <button id="swap" type="button" hidden></button>
+          <div class="board-tools">
+            <button id="swap" type="button" hidden></button>
+            <button id="archive-open" type="button" aria-haspopup="dialog">Archive</button>
+          </div>
         </div>
         <div id="board" class="board" role="group" tabindex="0" aria-label="Four by four puzzle board" aria-describedby="board-instructions"></div>
         <p id="board-instructions" class="board-instructions">Move up, down, left or right. Use each tile once.</p>
@@ -118,6 +121,21 @@
       <button id="standings-out" type="button">Sign out</button>
     </div>
     <p id="standings-status" class="account-status" role="status"></p>
+  </dialog>
+
+  <dialog id="archive" class="archive-dialog" aria-labelledby="archive-heading">
+    <div class="archive-heading">
+      <h2 id="archive-heading">Daily puzzle archive</h2>
+      <form method="dialog"><button type="submit" aria-label="Close archive">Close</button></form>
+    </div>
+    <ul id="archive-list" class="archive-list" aria-label="Recent puzzles"></ul>
+    <form id="archive-jump" class="archive-jump">
+      <label for="archive-date">Go to another date</label>
+      <div>
+        <input id="archive-date" type="date" min="0001-01-01" required>
+        <button type="submit">Play board</button>
+      </div>
+    </form>
   </dialog>
 
   <dialog id="help" aria-labelledby="rules-heading">
