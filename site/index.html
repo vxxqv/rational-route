@@ -133,5 +133,15 @@
       <button type="submit" autofocus>Back to the puzzle</button>
     </form>
   </dialog>
+  <!-- Cloudflare Web Analytics -->
+  <script>
+    if (location.hostname === "rational-route.vercel.app") {
+      const beacon = document.createElement("script");
+      beacon.type = "module";
+      beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      beacon.dataset.cfBeacon = '{"token":"d5c47281b51c49a8a839b66d3e8bb41a"}';
+      document.body.append(beacon);
+    }
+  </script>
 </body>
 </html>
