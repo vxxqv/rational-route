@@ -1,0 +1,17 @@
+{
+  "name": "rational-route",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "api:local": "wrangler dev --local --port 8787"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.1.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  }
+}
