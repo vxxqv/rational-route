@@ -52,7 +52,7 @@ function challengeId() {
 function saveProgress() {
   const id = challengeId();
   progress.routes.delete(id);
-  progress.routes.set(id, { path: [...path], hints });
+  progress.routes.set(id, { path: [...path], hints, hintedTile });
   if (progress.routes.size > 64) progress.routes.delete(progress.routes.keys().next().value);
   if (challenge.mode === "daily" && routeState(puzzle, path).phase === "solved") {
     progress.solved.add(challenge.key);
@@ -76,7 +76,7 @@ function openChallenge(next, updateUrl = true) {
   const saved = progress.routes.get(challengeId());
   path = validPath(saved?.path) ? [...saved.path] : [START];
   hints = Number.isSafeInteger(saved?.hints) && saved.hints >= 0 ? saved.hints : 0;
-  hintedTile = null;
+  hintedTile = saved && canStep(path, saved.hintedTile) ? saved.hintedTile : null;
   if (updateUrl) history.replaceState(null, "", urlFor(challenge));
 
   const daily = challenge.mode === "daily";
