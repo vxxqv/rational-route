@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   START, FINISH, MOVE_LIMIT, applyOperation, canStep, challengeFromSearch, createPuzzle,
-  currentStreak, dailyKey, fraction, fractionText, routeState, validPath, winningRoutes,
+  challengeUrl, currentStreak, dailyKey, fraction, fractionText, routeState, validPath,
+  winningRoutes,
 } from "../site/engine.mjs";
 
 test("signed fractions are reduced and operations use exact arithmetic", () => {
@@ -71,6 +72,23 @@ test("the daily board changes at Dubai midnight and share parameters are validat
   assert.deepEqual(challengeFromSearch("?date=2026-11-26", today), { mode: "daily", key: "2026-11-26" });
   assert.equal(challengeFromSearch("?date=2026-11-31", today).key, today);
   assert.equal(challengeFromSearch("?date=2026-12-01", today).key, today);
+});
+
+test("challenge links contain only the active daily date or practice seed", () => {
+  assert.equal(
+    challengeUrl(
+      "https://example.test/puzzle/?practice=old&utm_source=newsletter#route",
+      { mode: "daily", key: "2026-11-29" },
+    ).href,
+    "https://example.test/puzzle/?date=2026-11-29",
+  );
+  assert.equal(
+    challengeUrl(
+      "https://example.test/puzzle/?date=2026-11-29&answer=spoiler#finish",
+      { mode: "practice", key: "ab12" },
+    ).href,
+    "https://example.test/puzzle/?practice=ab12",
+  );
 });
 
 test("a daily streak survives until the next board is missed", () => {

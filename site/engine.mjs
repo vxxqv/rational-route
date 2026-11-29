@@ -180,6 +180,14 @@ export function challengeFromSearch(search, today) {
   return { mode: "daily", key: validDay(date) && date <= today ? date : today };
 }
 
+export function challengeUrl(href, challenge) {
+  const url = new URL(href);
+  url.search = "";
+  url.hash = "";
+  url.searchParams.set(challenge.mode === "daily" ? "date" : "practice", challenge.key);
+  return url;
+}
+
 export function currentStreak(solvedDates, today) {
   const solved = new Set(solvedDates);
   const day = new Date(today + "T00:00:00Z");

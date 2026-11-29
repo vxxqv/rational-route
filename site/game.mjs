@@ -1,6 +1,6 @@
 import {
   FINISH, MOVE_LIMIT, START, WIDTH, canStep, challengeFromSearch, createPuzzle,
-  currentStreak, dailyKey, fractionText, routeState, validPath, winningRoutes,
+  challengeUrl, currentStreak, dailyKey, fractionText, routeState, validPath, winningRoutes,
 } from "./engine.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -65,9 +65,7 @@ function saveProgress() {
 }
 
 function urlFor(challenge) {
-  const url = new URL(window.location.pathname, window.location.href);
-  url.searchParams.set(challenge.mode === "daily" ? "date" : "practice", challenge.key);
-  return url;
+  return challengeUrl(window.location.href, challenge);
 }
 
 function openChallenge(next, updateUrl = true) {
@@ -143,6 +141,7 @@ function render(message) {
   $("reset").disabled = moves === 0 && hints === 0;
   $("hint").disabled = phase !== "playing";
   $("share").hidden = phase !== "solved";
+  $("link-fallback").hidden = true;
   $("share-fallback").hidden = true;
   const streak = currentStreak(progress.solved, dailyKey());
   $("streak").textContent = `Daily streak · ${streak} ${streak === 1 ? "day" : "days"}`;
@@ -210,6 +209,21 @@ $("hint").addEventListener("click", () => {
   }
   const row = Math.floor(next / WIDTH) + 1;
   render(`Try the highlighted tile in row ${row}, column ${next % WIDTH + 1}.`);
+});
+
+$("copy-link").addEventListener("click", async () => {
+  const link = String(urlFor(challenge));
+  const id = challengeId();
+  try {
+    await navigator.clipboard.writeText(link);
+    if (id === challengeId()) render("Puzzle link copied.");
+  } catch {
+    if (id !== challengeId()) return;
+    $("link-text").value = link;
+    $("link-fallback").hidden = false;
+    $("link-text").focus();
+    $("link-text").select();
+  }
 });
 
 $("share").addEventListener("click", async () => {
