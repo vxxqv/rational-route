@@ -136,7 +136,8 @@ function render(message) {
         : `${operationWords[operator]} ${bottom === 1 ? top : `${top}/${bottom}`}`;
     const position = `row ${Math.floor(tile / WIDTH) + 1}, column ${tile % WIDTH + 1}`;
     const state = tile === current ? ", current tile" : index >= 0 ? ", visited" : "";
-    cell.setAttribute("aria-label", `${instruction}, ${position}${state}`);
+    const hint = tile === hintedTile ? ", suggested move" : "";
+    cell.setAttribute("aria-label", `${instruction}, ${position}${state}${hint}`);
   }
 
   $("value").textContent = shownValue;

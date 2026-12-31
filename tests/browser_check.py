@@ -6,6 +6,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import os
+import re
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -31,6 +32,8 @@ def check_desktop(browser, origin):
     expect(page.locator("#board .hinted")).to_have_count(1)
     page.reload()
     expect(page.locator("#board .hinted")).to_have_count(1)
+    hint = page.get_by_role("button", name=re.compile(r", suggested move$"))
+    expect(page.locator("#board .hinted").and_(hint)).to_have_count(1)
     page.locator("#hint").click()
     solution = page.evaluate("""
         async () => {
@@ -40,6 +43,7 @@ def check_desktop(browser, origin):
     """)
     for index in solution[1:]:
         page.locator("#board button").nth(index).click()
+    expect(hint).to_have_count(0)
     page.locator("#share").click()
     expect(page.locator("#status")).to_contain_text("Result copied")
     assert page.evaluate("navigator.clipboard.readText()").splitlines()[1].endswith(" · 1 hint")
